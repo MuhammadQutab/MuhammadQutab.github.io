@@ -25,7 +25,7 @@ These projects explore how a model prediction can be presented in an interface f
 making a decision.</p></details></article>
 <article><h2>Interests & contact</h2><p>I’m exploring Urdu speech recognition and the use of AI in local services.</p><a href="https://github.com/MuhammadQutab">GitHub</a></article></section>
 <aside id="chat"><small>PORTFOLIO ASSISTANT</small><h2>What would you like to know?</h2><p id="status"></p><div id="log" aria-live="polite"><p>Try “What did the Urdu speech test show?”</p></div>
-<form><input aria-label="Question" maxlength="360" required placeholder="Ask a question"><button>Ask →</button></form><details><summary>Data sources</summary>Profile sheet and project notes. Messages are sent to n8n and Gemini. Please keep private information out of questions. Web search is off.</details></aside></main>
+<form><input aria-label="Question" maxlength="360" required placeholder="Ask a question"><button>Ask →</button></form><details><summary>Data sources</summary>Profile sheet and project notes. Messages are sent to n8n and Gemini. Please keep private information out of questions. Tavily searches preset public technology topics for release questions.</details></aside></main>
 <script>const endpoint='https://mqutab03.app.n8n.cloud/webhook/qutab-profile';</script><script>
 const log=document.querySelector('#log'),input=document.querySelector('input'),button=document.querySelector('button');
 document.querySelector('#status').textContent=endpoint?'Ask about my education, projects or experience.':'Offline preview · keyword search only';
