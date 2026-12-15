@@ -164,6 +164,10 @@ h1 span{background-image:linear-gradient(110deg,#9b83ff,#5daaff 58%,#75f5ef)}
 #quick .docs{color:#a6f3ff;border-color:#366999;order:-1;background:#122445}
 #chat{overflow-y:auto}
 @media(max-width:500px){#log .docOptions button{font-size:13px;padding:8px 6px}.docCard{gap:8px;padding:9px}.docCard a{font-size:13px}}
+#log{scroll-behavior:auto;overflow-anchor:none}
+#log .docOptions button{font-size:13px;padding:7px 6px}
+#log p{padding:10px 12px}
+#log .docOptions{margin-bottom:3px}
 </style><div id="splash" aria-hidden="true"><img class="portrait" src="https://github.com/MuhammadQutab.png?size=192" alt="" onerror="this.hidden=true"><h2>Muhammad Qutab</h2><i></i></div>
 <nav><a class="logo" href="#"><img class="portrait" src="https://github.com/MuhammadQutab.png?size=192" alt="" onerror="this.hidden=true"><span>MQ.</span></a><div><a href="#work">Projects</a><a href="#research">Research</a><a href="#about">About</a><a href="#credentials">Certificates</a><a href="#contact">Contact</a></div><a class="pill" href="#chat">✦ &nbsp; Ask my AI</a></nav>
 <main><section class="hero"><div class="intro"><small><i class="dot"></i>AI Engineering &nbsp; / &nbsp; Islamabad, PK</small><h1>Muhammad<br><span>Qutab.</span></h1><h3 id="role">Freelance AI developer</h3><p>I build AI tools for everyday decisions, from finding a plumber in a new city to spotting customers at risk of leaving.</p><div class="actions"><a href="#work" class="pill hot">Explore projects ↓</a><a class="pill resume" download="Muhammad-Qutab-CV.pdf">Download CV ↓</a><a class="pill" href="#credentials">Certificates ↓</a></div></div>
@@ -333,8 +337,15 @@ all('.resume').forEach(a=>a.href=cvLink)
  ['citymate-appreciation.jpeg','CityMate AI','GEN_II · Project appreciation','CityMate · Appreciation',/city ?mate|appreciation|public service/]
 ]
 let docMenu=null
+const imageURLs=new Map()
 function documentSource(key){
- if(exhibits[key])return exhibits[key]
+ if(exhibits[key]){
+  if(!imageURLs.has(key)){
+   const bytes=Uint8Array.from(atob(exhibits[key].split(',')[1]),c=>c.charCodeAt(0))
+   imageURLs.set(key,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})))
+  }
+  return imageURLs.get(key)
+ }
  if(location.protocol==='file:')return 'Sources/'+(key.startsWith('citymate')?'CityMate/':'Certificates/')+key
  return '/assets/recognitions/'+key
 }
@@ -359,7 +370,7 @@ function offerDocuments(list,prompt){
  choice.onclick=()=>{if(button.disabled)return;post(text,'mine');deliverDocument(id)}
  menu.append(choice)
  })
- log.append(menu);log.scrollTop=Math.min(log.scrollHeight,menu.previousElementSibling.offsetTop-log.offsetTop)
+ log.append(menu);log.scrollTop=menu.previousElementSibling.offsetTop
 }
 function deliverDocument(id){
  docMenu=null
