@@ -151,6 +151,19 @@ h1 span{background-image:linear-gradient(110deg,#9b83ff,#5daaff 58%,#75f5ef)}
 #exitProof{font-size:23px;line-height:1;width:42px}
 @media(max-width:920px){#honors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#honors{grid-template-columns:1fr}#proof div{font-size:12px}.intro .actions{padding-right:8px}.intro .pill{padding:10px 12px}}
+#log{position:relative;overscroll-behavior:contain;max-height:clamp(176px,34dvh,390px)}
+#log .docOptions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
+.docOptions button,.docCard{border:1px solid #385890;border-radius:13px;background:linear-gradient(120deg,#142953,#101933);color:#ecf6ff;font-size:14px;padding:9px;text-align:left;line-height:1.3}
+.docOptions button:hover,.docOptions button:focus-visible{background:#254995;border-color:#80f1ff}
+.docCard{display:flex;gap:12px;align-items:center;margin-bottom:8px;padding:12px}
+.docCard div{min-width:0}
+.docCard button{flex:0 0 28%;min-width:0;padding:0;cursor:zoom-in}
+.docCard img{display:block;width:100%;border-radius:6px}
+.docCard span,.docCard a{display:block;margin-top:6px}
+.docCard span{font-size:13px;color:#b4c5e8}
+#quick .docs{color:#a6f3ff;border-color:#366999;order:-1;background:#122445}
+#chat{overflow-y:auto}
+@media(max-width:500px){#log .docOptions button{font-size:13px;padding:8px 6px}.docCard{gap:8px;padding:9px}.docCard a{font-size:13px}}
 </style><div id="splash" aria-hidden="true"><img class="portrait" src="https://github.com/MuhammadQutab.png?size=192" alt="" onerror="this.hidden=true"><h2>Muhammad Qutab</h2><i></i></div>
 <nav><a class="logo" href="#"><img class="portrait" src="https://github.com/MuhammadQutab.png?size=192" alt="" onerror="this.hidden=true"><span>MQ.</span></a><div><a href="#work">Projects</a><a href="#research">Research</a><a href="#about">About</a><a href="#credentials">Certificates</a><a href="#contact">Contact</a></div><a class="pill" href="#chat">✦ &nbsp; Ask my AI</a></nav>
 <main><section class="hero"><div class="intro"><small><i class="dot"></i>AI Engineering &nbsp; / &nbsp; Islamabad, PK</small><h1>Muhammad<br><span>Qutab.</span></h1><h3 id="role">Freelance AI developer</h3><p>I build AI tools for everyday decisions, from finding a plumber in a new city to spotting customers at risk of leaving.</p><div class="actions"><a href="#work" class="pill hot">Explore projects ↓</a><a class="pill resume" download="Muhammad-Qutab-CV.pdf">Download CV ↓</a><a class="pill" href="#credentials">Certificates ↓</a></div></div>
@@ -172,8 +185,8 @@ h1 span{background-image:linear-gradient(110deg,#9b83ff,#5daaff 58%,#75f5ef)}
 <section id="about" class="split"><div><small>03 &nbsp; / &nbsp; About me</small><h2>From robotics to business AI.</h2><p>My final-year project was a robotic arm. Today I’m interested in Urdu speech recognition and how AI can connect people with local services.</p><div class="tags"><span>Python</span><span>Machine learning</span><span>Data analytics</span><span>React Native</span><span>Next.js</span></div></div><div class="bio"><div><h3>Education</h3><p>BS Artificial Intelligence · University of Kotli AJ&amp;K, 2020–2024 · Gold Medalist</p></div><div><h3>Experience</h3><p>I currently work as a freelancer.</p><p>Manager · Shopshark Solution · February 2025 – present</p><p>LearnOBots placement · October 2025 – March 2026</p></div><div><h3>Hobbies &amp; career goals</h3><p>I enjoy building AI prototypes and exploring advanced technologies. My goal is to become an AI business consultant and entrepreneur.</p></div></div></section>
 <section id="credentials"><small>04 &nbsp; / &nbsp; Recognition</small><h2>Certificates &amp; awards</h2><div id="honors"></div></section>
 <dialog id="proof" aria-labelledby="proofTitle"><div><strong id="proofTitle"></strong><button aria-label="Close preview" id="exitProof">×</button></div><img alt=""><div><button id="prevProof">← Previous</button><a download>Download ↓</a><button id="nextProof">Next →</button></div></dialog>
-<section class="split" id="contact"><div><small>05 &nbsp; / &nbsp; Contact</small><h2>Let’s talk AI.</h2><p>Explore my work with the assistant or reach me through GitHub.</p><div class="actions"><a class="pill hot" href="https://github.com/MuhammadQutab">MuhammadQutab ↗</a><a class="pill" href="#chat">✦ Open AI chat</a></div></div><div class="topics"><small>Conversation starters</small><button data-topic="0">What did Muhammad study? <span>↗</span></button><button data-topic="1">What did CityMate AI win? <span>↗</span></button><button data-topic="3">What are his career goals? <span>↗</span></button></div><dialog id="chat" aria-label="Portfolio assistant"><aside><button id="dismiss" aria-label="Close chat">×</button><small>PORTFOLIO ASSISTANT</small><h2>Ask about Muhammad</h2><p id="status"></p><div id="log" aria-live="polite"><p>Hi, I’m Muhammad’s portfolio assistant. What would you like to explore?</p></div>
-<form><input aria-label="Question" maxlength="360" required autofocus placeholder="Ask a question"><button>Ask →</button></form><div id="quick" aria-label="Suggested questions"><button data-q="What did Muhammad study and where?">Education</button><button data-q="How did CityMate AI help new residents and what award did it win?">CityMate AI</button><button data-q="Compare Whisper and CallRolin on Urdu speech, including error rates.">Urdu research</button><button data-q="What are Muhammad’s hobbies and career goals?">Career goals</button><button data-q="Use Tavily to find a recent Next.js release and cite an official link.">Web search</button></div><div class="chatActions"><button id="clearChat">Clear</button><button id="listen">Read aloud</button><a class="resume" download="Muhammad-Qutab-CV.pdf">CV ↓</a><a class="pdf resource" download="Muhammad-Qutab-Projects.pdf" href="#">Project PDF ↓</a><a aria-label="Open WhatsApp draft" class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/923155916968?text=Hi%20Muhammad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%21">WhatsApp ↗</a></div><details><summary>Data sources</summary>Profile sheet, CV, certificates and project notes. Messages are sent to n8n and Gemini. Please keep private information out of questions. Tavily searches preset public technology topics for release questions.</details></aside></dialog>
+<section class="split" id="contact"><div><small>05 &nbsp; / &nbsp; Contact</small><h2>Let’s talk AI.</h2><p>Explore my work with the assistant or reach me through GitHub.</p><div class="actions"><a class="pill hot" href="https://github.com/MuhammadQutab">MuhammadQutab ↗</a><a class="pill" href="#chat">✦ Open AI chat</a></div></div><div class="topics"><small>Conversation starters</small><button data-topic="0">What did Muhammad study? <span>↗</span></button><button data-topic="1">What did CityMate AI win? <span>↗</span></button><button data-topic="3">What are his career goals? <span>↗</span></button></div><dialog id="chat" aria-label="Portfolio assistant"><aside><button id="dismiss" aria-label="Close chat">×</button><small>PORTFOLIO ASSISTANT</small><h2>Ask about Muhammad</h2><p id="status"></p><div id="log" aria-live="polite"><p>Hi, I’m Muhammad’s portfolio assistant. Ask about his work, download his CV or choose a certificate by topic.</p></div>
+<form><input aria-label="Question" maxlength="360" required autofocus placeholder="Ask a question"><button>Ask →</button></form><div id="quick" aria-label="Suggested questions"><button data-q="What did Muhammad study and where?">Education</button><button data-q="How did CityMate AI help new residents and what award did it win?">CityMate AI</button><button data-q="Compare Whisper and CallRolin on Urdu speech, including error rates.">Urdu research</button><button data-q="What are Muhammad’s hobbies and career goals?">Career goals</button><button data-q="Use Tavily to find a recent Next.js release and cite an official link.">Web search</button><button class="docs" data-q="Please send Muhammad’s CV.">CV · PDF ↓</button><button class="docs" data-q="Show me Muhammad’s certificates.">Certificates</button></div><div class="chatActions"><button id="clearChat">Clear</button><button id="listen">Read aloud</button><a class="resume" download="Muhammad-Qutab-CV.pdf">CV ↓</a><a class="pdf resource" download="Muhammad-Qutab-Projects.pdf" href="#">Project PDF ↓</a><a aria-label="Open WhatsApp draft" class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/923155916968?text=Hi%20Muhammad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%21">WhatsApp ↗</a></div><details><summary>Data sources</summary>Profile sheet, CV, certificates and project notes. File requests use the portfolio’s public documents. Other questions go to n8n and Gemini. Please keep private information out of questions. Tavily searches preset public technology topics for release questions.</details></aside></dialog>
 </section></main><div id="dock"><button id="floatAI" aria-label="Open AI assistant"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M16 3v5M3 16v5m26-5v5"/><rect x="6" y="8" width="20" height="18" rx="6"/><path d="M12 14v2m8-2v2m-7 5h6"/></svg><small>AI</small></button><a aria-label="Open WhatsApp draft" class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/923155916968?text=Hi%20Muhammad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%21"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23a13 13 0 1 1 5 4l-7 2z"/><path fill="currentColor" stroke="none" d="M10 9q2-1 3 1l1 3-2 2q2 4 6 5l2-2 4 2q0 5-5 4Q8 20 8 12z"/></svg></a></div><footer><span>Muhammad Qutab · Islamabad</span><a href="#">Back to top ↑</a></footer>
 <script>
 const entries=[[/education|stud|degree|university/i,'I earned a BS in Artificial Intelligence at the University of Kotli AJ&K (Gold Medalist) and currently work as a freelancer.'],[/citymate|award/i,'CityMate AI helps new residents find local services. It won first place in Public Service at GEN_II in October 2026.'],[/urdu|whisper|callrolin/i,'Urdu speech recognition: Whisper Large-v3 vs CallRolin STT Seven identical Urdu clips. Whisper Large-v3 used automatic language detection and returned Urdu script on 5/7, Devanagari on 2/7. CallRolin was configured for Urdu and returned Urdu script on 7/7. Script match is not word accuracy. Overall word error rate (WER) was 44.35% for Whisper and 17.39% for CallRolin. Character error rate (CER) was 34.39% and 5.77% respectively. On clips 3-7, where both produced Urdu script, Whisper had lower WER (16.88% vs 20.78%) and CER (5.71% vs 6.94%). CallRolin reported 603 ms mean inference time. No Whisper timing was measured. CallRolin transcripts came from screenshots. Punctuation and equivalent Unicode forms were normalized without script conversion. This small sample and differing settings limit generalization. [Projects.pdf]'],[/career|hobb|goal/i,'I enjoy building AI prototypes and exploring advanced technologies. My goal is to become an AI business consultant and entrepreneur.'],[/tavily|release/i,'Live search requires the hosted assistant. Use the published portfolio for web search.'],[/experience|job|freelanc|current work/i,'I currently freelance, manage Shopshark Solution and completed a placement at LearnOBots.'],[/skill/i,'Python, machine learning, data analytics, React Native and Next.js.']]
@@ -190,7 +203,7 @@ if(!cls){p.textContent='';for(let token of text.split(/(https:\/\/[^\s<>"\]]+)/g
 }}
 let time=document.createElement('time');time.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});p.append(time);log.append(p);log.scrollTop=log.scrollHeight}
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();let question=input.value.trim();if(button.disabled||!question)return;post(question,'mine');input.value='';button.disabled=true;document.querySelector('#clearChat').disabled=true;button.textContent='…';
-try{if(!endpoint){let found=entries.filter(([pattern])=>pattern.test(question));post(found.map(x=>x[1]).join(' ')||'Choose a topic below or open the live site for a full answer.');return}if(endpoint){let r=await fetch(endpoint,{method:'POST',body:new URLSearchParams({question}),signal:AbortSignal.timeout(45000)});let data=await r.json();if(!r.ok||!data.answer)throw Error();post(data.answer)
+try{if(documentRequest(question))return;if(!endpoint){let found=entries.filter(([pattern])=>pattern.test(question));post(found.map(x=>x[1]).join(' ')||'Choose a topic below or open the live site for a full answer.');return}if(endpoint){let r=await fetch(endpoint,{method:'POST',body:new URLSearchParams({question}),signal:AbortSignal.timeout(45000)});let data=await r.json();if(!r.ok||!data.answer)throw Error();post(data.answer)
 if(data.whatsapp && contactURL && data.whatsapp===contactURL){let a=document.createElement('a');a.href=contactURL;a.className='wa';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Start a WhatsApp conversation ↗';log.append(a);log.scrollTop=log.scrollHeight}}
 }
 catch{post('The agent could not respond. Please check the webhook connection.')}finally{button.disabled=false;document.querySelector('#clearChat').disabled=false;button.textContent='Ask →';if(document.querySelector('#chat').open)input.focus()}}
@@ -276,7 +289,7 @@ $('#listen').hidden=!speech
 $('#listen').onclick=()=>{if(speech.speaking){speech.cancel();return}
 let last=log.querySelectorAll('p:not(.mine)');let line=new SpeechSynthesisUtterance(last[last.length-1].innerText.replace(/https:\/\/\S+/g,'link'));line.onend=line.onerror=()=>$('#listen').textContent='Read aloud';speech.speak(line);$('#listen').textContent='Stop'}
 panel.onclose=()=>speech?.cancel()
-$('#clearChat').onclick=()=>{if(button.disabled)return;speech?.cancel();log.replaceChildren();post('Conversation cleared. What would you like to know?');input.value='';input.focus()}
+$('#clearChat').onclick=()=>{if(button.disabled)return;speech?.cancel();docMenu=null;log.replaceChildren();post('Conversation cleared. What would you like to know?');input.value='';input.focus()}
 let titles=['Freelance AI developer','BS AI · Gold Medalist','Creator of CityMate AI'],ti=0
 if(!reduced)setInterval(()=>{if(!paused&&!document.hidden&&!panel.open){$('#role').textContent=titles[++ti%3];$('#role').animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],350)}},3500)
 </script><script>const proofItems=[
@@ -293,9 +306,9 @@ function previewProof(i){
  proofIndex=(i+proofItems.length)%proofItems.length
  const [key,title,org]=proofItems[proofIndex]
  $('#proofTitle').textContent=title
- $('#proof img').src=$('#proof a').href=exhibits[key]
+ $('#proof img').src=$('#proof a').href=documentSource(key)
  $('#proof img').alt=org+' — '+title
- $('#proof a').download='Muhammad-Qutab-'+key+'.webp'
+ $('#proof a').download='Muhammad-Qutab-'+key+(key.includes('.')?'':'.webp')
  if(!viewer.open)viewer.showModal()
 }
 proofItems.slice(1).forEach(([key,title,org],i)=>{
@@ -309,4 +322,81 @@ $('#nextProof').onclick=()=>previewProof(proofIndex+1)
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')previewProof(proofIndex+1);if(e.key==='ArrowLeft')previewProof(proofIndex-1)}
 const cvLink=URL.createObjectURL(new Blob([Uint8Array.from(atob(resumeFile),v=>v.charCodeAt(0))],{type:'application/pdf'}))
 all('.resume').forEach(a=>a.href=cvLink)
+</script><script>const fileCatalog=[
+ ['coursera','AI For Everyone','DeepLearning.AI · Coursera course','AI fundamentals',/coursera|deeplearning|deep learning|ai for (?:everyone|all)|fundamentals|introductory|beginner|basics/],
+ ['socbyte','Cybersecurity × AI Workshop','SOCByte · Participation','Cybersecurity × AI',/cyber|soc ?byte|security|workshop/],
+ ['steam','STEAM, Computer Science & Entrepreneurship','LearnOBots · Training','STEAM & entrepreneurship',/learn ?o ?bots|steam|entrepreneur|computer science/],
+ ['innovation','Innovation and Excellence','GEN_II · Hackathon participation','AI hackathons',/innovation|excellence|gen (?:ii|2)|genii|gen2/],
+ ['aws-community.png','AWS Student Community Day','Islamabad · Event participation','AWS community',/\baws\b|amazon web|cloud/],
+ ['github-dev-days.jpeg','GitHub Dev Days','Islamabad · Event participation','GitHub Dev Days',/git ?hub|dev days/],
+ ['nylp','Building AI Products','NYLP × AI Hackathon · Participation','NYLP · AI products',/nylp|building ai|ai products/],
+ ['citymate-appreciation.jpeg','CityMate AI','GEN_II · Project appreciation','CityMate · Appreciation',/city ?mate|appreciation|public service/]
+]
+let docMenu=null
+function documentSource(key){
+ if(exhibits[key])return exhibits[key]
+ if(location.protocol==='file:')return 'Sources/'+(key.startsWith('citymate')?'CityMate/':'Certificates/')+key
+ return '/assets/recognitions/'+key
+}
+function docCard(title,subtitle,href,filename,idx){
+ const card=document.createElement('div');card.className='docCard'
+ const label=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('span')
+ name.textContent=title;detail.textContent=subtitle;label.append(name,detail)
+ const a=document.createElement('a');a.download=filename;a.href=href;a.textContent=idx==null?'Download CV · PDF ↓':'Download certificate ↓'
+ if(idx!=null){
+ const show=document.createElement('button'),img=document.createElement('img')
+ img.src=href;img.alt='Preview '+title;show.append(img);show.onclick=()=>previewProof(proofItems.findIndex(item=>item[0]===fileCatalog[idx][0]))
+ card.append(show)
+ }
+ label.append(a);card.append(label);log.append(card);log.scrollTop=log.scrollHeight
+}
+function offerDocuments(list,prompt){
+ docMenu=list
+ post(prompt)
+ const menu=document.createElement('div');menu.className='docOptions'
+ list.forEach(([text,id],i)=>{
+ const choice=document.createElement('button');choice.textContent=(i+1)+' · '+text
+ choice.onclick=()=>{if(button.disabled)return;post(text,'mine');deliverDocument(id)}
+ menu.append(choice)
+ })
+ log.append(menu);log.scrollTop=Math.min(log.scrollHeight,menu.previousElementSibling.offsetTop-log.offsetTop)
+}
+function deliverDocument(id){
+ docMenu=null
+ if(id==='hack')return offerDocuments([['GEN_II · Innovation',3],['NYLP · AI products',6],['CityMate · Appreciation',7]],'Which hackathon certificate would you like?')
+ if(id==='ai')return offerDocuments([['AI For Everyone',0],['Cybersecurity × AI',1],['AI hackathons','hack']],'Which AI area interests you?')
+ if(id==='menu')return offerDocuments(fileCatalog.slice(0,6).map((r,i)=>[r[3],i===3?'hack':i]),'Which area interests you? Choose a topic or type its number.')
+ if(id==='cv'){post('Here’s Muhammad’s CV.');return docCard('Muhammad Qutab','Curriculum vitae · 2 pages',cvLink,'Muhammad-Qutab-CV.pdf')}
+ const [key,title,sub]=fileCatalog[id]
+ post('Here’s the matching certificate. Select the image to enlarge it.')
+ docCard(title,sub,documentSource(key),'Muhammad-Qutab-'+key+(key.includes('.')?'':'.webp'),id)
+}
+function documentRequest(raw){
+ const q=raw.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim()
+ const cv=/\b(?:cv|c v|resume|curriculum vitae)\b|سی وی/.test(q)
+ const cert=/\b(?:certs?|certific\w*|certif\w*|credentials?|badges?)\b|سرٹیفکیٹ/.test(q)
+ const asking=/\b(send|share|view|download|show|provide|get|give|see|open|attach|want|need|recommend|suggest|link|pdf|bhej\w*|dikha\w*|chahiye|dein)\b/.test(q)
+ if(cv&&(!/\b(according|mentioned|summarize|summarise|summary|says?|based|describe|listed|from|on|in)\b/.test(q)||asking||/\b(have|copy|receive)\b/.test(q))){
+ deliverDocument('cv');if(!cert)return true
+ }
+ if(docMenu&&!cert&&!/everyone|coursera|socbyte|steam|nylp|gen ii|citymate|github|aws/.test(q)){
+ const num=q.match(/\b([1-9]|first|second|third|fourth|fifth|sixth|last|one|two|three|four|five|six)(?:st|nd|rd|th)?\b/)
+ if(num){
+ const n=Number(num[1])||({first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,one:1,two:2,three:3,four:4,five:5,six:6,last:docMenu.length})[num[1]]
+ if(docMenu[n-1]){deliverDocument(docMenu[n-1][1]);return true}
+ }
+ }
+ const hit=[7,6,1,2,0,4,5,3].find(i=>fileCatalog[i][4].test(q))
+ if(!cert&&!docMenu&&!(asking&&hit!=null&&/\b(course|training|workshop|participation|completion|proof)\b/.test(q)))return false
+ if(!cert&&docMenu&&/\b(education|degree|contact|experience|github profile|web search|urdu|award|skills|hobbies|goals|project|university|cancel|instead)\b/.test(q)){docMenu=null;return false}
+ if(hit!=null)deliverDocument(hit)
+ else if(/hackathon/.test(q))deliverDocument('hack')
+ else if(/\bai\b|artificial intelligence/.test(q))deliverDocument('ai')
+ else if(/\ball\b/.test(q)&&docMenu)deliverDocument('menu')
+ else if(!cert&&docMenu&&q.split(' ').length>5){docMenu=null;return false}
+ else deliverDocument('menu')
+ return true
+}
+
+for(const i of [4,5,7])proofItems.push(fileCatalog[i].slice(0,3))
 </script></html>
