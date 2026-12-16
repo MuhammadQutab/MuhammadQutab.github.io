@@ -1,46 +1,61 @@
-![Personal AI Assistant built with n8n by Muhammad Qutab](pseb/assistant/assets/cover.svg)
+![Muhammad Qutab’s personal AI assistant built with n8n](pseb/assistant/assets/cover.svg)
 
 <p align="center">
-  <a href="https://muhammadqutab.github.io/pseb/index.html#chat"><strong>Open the assistant ↗</strong></a> &nbsp; · &nbsp;
-  <a href="pseb/assistant/workflow.json">Get the n8n starter</a> &nbsp; · &nbsp;
-  <a href="pseb/assistant/Projects.pdf">Read the project notes</a> &nbsp; · &nbsp;
-  <a href="https://muhammadqutab.github.io/">Main portfolio</a>
+  <a href="https://muhammadqutab.github.io/pseb/#chat"><strong>Ask Muhammad’s AI ↗</strong></a> &nbsp; · &nbsp;
+  <a href="pseb/assistant/workflow.json">Import the n8n workflow</a> &nbsp; · &nbsp;
+  <a href="pseb/assistant/Projects.pdf">Read the evidence</a> &nbsp; · &nbsp;
+  <a href="https://muhammadqutab.github.io/pseb/#work">Explore CityMate AI</a>
 </p>
 
-# Ask Muhammad’s AI assistant
+# One conversation, two ways to answer
 
-I built this assistant so visitors can ask about my work and check the evidence behind an answer. The **n8n workflow** handles retrieval, model calls and web search. The [3D dashboard](https://muhammadqutab.github.io/pseb/index.html#work) gives each project a place to start a conversation.
+Ask **“Where did Muhammad study and what did he teach at Eahana?”** and the assistant combines a Google Sheets profile with teaching experience from my CV. Ask **“Send me your CV”** and the chat gives you the actual PDF. Those requests take different paths.
 
-> **Try this first**  
-> “Which speech model made fewer errors when both systems wrote in Urdu?”
+| Ask about my work | Request the CV | Choose an area | Open the certificate |
+| --- | --- | --- | --- |
+| [![Answer citing the profile and PDF](pseb/assistant/assets/profile-answer.jpg)](pseb/assistant/assets/profile-answer.jpg) | [![CV reply with a PDF download](pseb/assistant/assets/cv-reply.jpg)](pseb/assistant/assets/cv-reply.jpg) | [![Six certificate topics](pseb/assistant/assets/choices.jpg)](pseb/assistant/assets/choices.jpg) | [![Workshop certificate with preview](pseb/assistant/assets/certificate.jpg)](pseb/assistant/assets/certificate.jpg) |
 
-CallRolin had the lower word error rate across all seven clips. On the five where both systems produced Urdu script, **Whisper had fewer errors**. Ask the assistant to explain the difference, then switch between the two samples in the [speech lab](https://muhammadqutab.github.io/pseb/index.html#research). The systems used different language settings, so this small test cannot establish a general winner.
+## Follow a live question through n8n
 
-## Inside the workflow
+[![Successful production execution showing Ask, Profile, Retrieve passages, Profile agent, Gemini, Tavily and Reply. Simple Memory is disabled.](pseb/assistant/assets/execution.jpg)](pseb/assistant/assets/execution.jpg)
 
-[![n8n canvas showing the Ask webhook, Google Sheets profile lookup, passage retrieval, Gemini agent, Simple Memory, Tavily and Reply](pseb/assistant/assets/workflow.webp)](pseb/assistant/assets/workflow.webp)
+The green connections show a real search request from the [hosted chat](https://muhammadqutab.github.io/pseb/#chat) on 16 December 2026. Gemini called Tavily and then used its result to write the answer. A profile question can skip search.
 
-| Stage | What happens to a question |
+| Stage | What the workflow does |
 | --- | --- |
-| **01 · Ask** | The page posts a question to the n8n webhook. |
-| **02 · Retrieve** | Google Sheets supplies profile rows. A [JavaScript node](pseb/assistant/retrieve.js) ranks those rows and four embedded PDF passages by matching words. Up to nine rows and two passages reach the agent. |
-| **03 · Answer** | Gemini follows its source rules and cites the profile or project notes. Missing personal details should stay unknown. |
-| **04 · Search** | For supported software releases the agent selects one of 12 topics. Tavily receives a preset technical query, keeping the visitor’s original message and personal profile out of search. |
-| **05 · Reply** | n8n returns an answer and, for contact requests, a WhatsApp draft link. The visitor reviews and sends the message. |
+| **Ask** | The website posts a question to the production webhook. |
+| **Profile** | Google Sheets reads the private Profile tab. The public [sample CSV](pseb/assistant/Profile.csv) contains a small selection of published facts. |
+| **Retrieve passages** | [JavaScript](pseb/assistant/retrieve.js) ranks rows and eight passages by matching words. It passes up to nine rows and three passages to the agent. Four passages describe projects and four summarize CV and award evidence. |
+| **Profile agent + Gemini** | The model answers from the supplied evidence, cites the profile or project PDF, and should acknowledge missing facts. |
+| **Tavily** | For release questions, the agent selects one of 12 preset software searches. The search service receives the preset query. Results can be dated, so check the linked source before relying on a version number. |
+| **Reply** | The website displays the answer and links. A contact request can include a prefilled WhatsApp draft. The visitor decides whether to send it. |
 
-**Version note.** The canvas screenshot shows a Simple Memory node. The [seven-node starter](pseb/assistant/workflow.json) processes each question independently. Closing and reopening the chat preserves the visible conversation until the page reloads.
+The [project PDF](pseb/assistant/Projects.pdf) and the workflow contain matching snapshots. The workflow reads the Sheet on each request. Document text is reviewed and indexed in advance. Replacing a PDF alone does not refresh the index. Keyword matching can miss paraphrases.
 
-## See the agent at work
+## Find a document in chat
 
-[![Live chat comparing Whisper and CallRolin with citations to Projects.pdf](pseb/assistant/assets/chat.jpg)](pseb/assistant/assets/chat.jpg)
+The [website](pseb/index.html) handles file requests in the browser, so downloads work without a model call. It selects a file from a fixed list. A visitor can type a title directly or choose **Certificates** and reply with a topic or number.
 
-| Ask the assistant | Check the result |
+| Area | Available evidence |
 | --- | --- |
-| What did Muhammad study and what does he do now? | A BS in Artificial Intelligence and current freelance work, grounded in the profile. |
-| How did CityMate AI help new residents? | A project description with a PDF citation. |
-| Find a recent Next.js release using Tavily. | An external link. Check its date against the official release source. |
-| How can I contact Muhammad about a collaboration? | A clickable GitHub link and a WhatsApp draft. No message is sent automatically. |
-| What is Muhammad’s favourite food? | An acknowledgement that the sources do not say. |
+| AI fundamentals | AI For Everyone · DeepLearning.AI on Coursera |
+| Cybersecurity × AI | SOCByte workshop participation |
+| STEAM and entrepreneurship | LearnOBots training in STEAM, computer science and entrepreneurship |
+| AI hackathons | GEN_II Innovation and Excellence, NYLP Building AI Products or CityMate AI appreciation |
+| AWS community | AWS Student Community Day participation |
+| GitHub Dev Days | Islamabad event participation |
+
+The eight records include seven personal certificates and one project certificate. CityMate’s first-place trophy is displayed separately in the [gallery](https://muhammadqutab.github.io/pseb/#credentials). The public CV omits my personal email and phone number.
+
+**Conversation scope** · The browser remembers a pending menu choice, so “the second one” works after a list. Clear or reload resets it. Simple Memory is disabled in the live workflow and omitted from the seven-node public template. General AI questions are independent.
+
+## Try the project dashboard
+
+- [CityMate AI](https://muhammadqutab.github.io/pseb/#work) opens first. Enlarge the poster, then ask how the web and mobile prototypes help new residents. The project won first place in Public Service at the GEN_II Virtual Hackathon.
+- [Urdu speech lab](https://muhammadqutab.github.io/pseb/#research) compares Whisper Large-v3 and CallRolin across seven recordings. Switch to the five same-script clips to see why the word error ranking reverses. The small sample and different language settings limit the conclusion.
+- Select RoboTechArm or the prediction dashboards to prefill a question about that project.
+
+[![Earlier chat example explaining the Urdu research](pseb/assistant/assets/chat.jpg)](pseb/assistant/assets/chat.jpg)
 
 ## Tools by role
 
@@ -48,28 +63,40 @@ CallRolin had the lower word error rate across all seven clips. On the five wher
 
 ## Run your own copy
 
-The public starter includes a fictional profile, an example prompt and a disabled WhatsApp field. The working assistant uses my own settings. The included project passages match the public project PDF.
+The [importable workflow](pseb/assistant/workflow.json) reproduces the active node layout and retrieval logic. It uses a public example prompt, sample webhook path, placeholder Sheet ID and disabled contact URL. Credentials and the private production settings stay out of the export.
 
-1. **Import the workflow.** Download the raw [workflow JSON](pseb/assistant/workflow.json) and import it into n8n. It is inactive and contains no credential values.
-2. **Connect the profile.** Import [Profile.csv](pseb/assistant/Profile.csv) into a private Google Sheet. Name the tab `Profile`, retain the header and replace the fictional rows with your public information. Set the spreadsheet ID and a Google Sheets credential in **Profile**.
-3. **Configure Gemini and Tavily.** Select a tool-capable Gemini model and credential. In **Tavily**, use an HTTP Header Auth credential with header `Authorization` and value `Bearer YOUR_TAVILY_KEY`. Restrict it to `api.tavily.com`. Keep secrets in n8n.
-4. **Personalize the answers.** Edit the agent instructions, the `docs` array in **Retrieve passages**, and the optional contact action in **Reply**. To enable contact, replace the null value with your approved WhatsApp draft URL for contact questions only. The PDF is a snapshot. Replacing the file alone does not refresh the passages or the copy embedded in the website.
-5. **Connect the interface.** In the [website source](pseb/index.html), change the allowed live origin, webhook endpoint, contact links and project data. Use the same origin in **Ask**. Publish the workflow and serve the page over HTTPS. Opening the file locally uses the offline keyword preview.
+1. Import [Profile.csv](pseb/assistant/Profile.csv) into a private Google Sheet. Name the tab `Profile`, keep the headers and replace the sample facts with your own.
+2. Import the inactive JSON into n8n. Connect **Profile** to your Sheet and select a Google Sheets credential. Connect a tool-capable Gemini model. In **Tavily**, select Header Auth with `Authorization` and `Bearer YOUR_TAVILY_KEY`. Restrict it to `api.tavily.com`.
+3. Replace the agent instructions and document passages together. Keep the Code node and [retrieve.js](pseb/assistant/retrieve.js) identical. Update the PDF and its embedded copy in the page. To enable WhatsApp, replace both `CONTACT_DRAFT_URL` placeholders in Reply and match the approved URL in the page.
+4. Keep [index.html](pseb/index.html), [resume.js](pseb/resume.js) and [exhibits.js](pseb/exhibits.js) together. Replace the public files and contact links before deploying a fork. The three extra certificate images live under `/assets/recognitions/` at the site root. For a local file preview, provide them under `Sources/Certificates/` and `Sources/CityMate/` as specified in `documentSource`.
+5. Set the allowed origin in **Ask** and update the page’s live origin and production endpoint to match your deployment. Publish the workflow and host over HTTPS. Local previews use keyword answers. Provider availability and quotas affect live responses.
 
 <details>
-<summary><strong>Test the webhook before deployment</strong></summary>
+<summary><strong>Verify the connection and run the checks</strong></summary>
 
-Select “Listen for test event” in the Ask node and use its test URL in the command below.
+Run from the repository root with Node.js installed.
 
 ```bash
-curl --request POST 'YOUR_N8N_TEST_URL' \
-  --data-urlencode 'question=What did the Urdu speech comparison show?'
+node pseb/assistant/check.cjs
 ```
 
-Expect a JSON object with an `answer` string and a nullable `whatsapp` field. If the published page still shows offline mode, check the origin in the HTML. If it cannot reach n8n, check the production URL and workflow status.
+These 24 document-routing and four retrieval checks run locally. They do not call a paid API. To test the backend, select **Listen for test event** in Ask, then substitute the n8n test URL below.
+
+```bash
+curl --request POST 'YOUR_N8N_TEST_URL' --data-urlencode 'question=What did the Urdu speech comparison show?'
+```
+
+Expect an `answer` string and a nullable `whatsapp` field. Test downloads in the hosted chat. A CV request should produce a file card without creating an n8n execution.
+
+| Production check · 16 December 2026 | Observed result |
+| --- | --- |
+| University and Eahana tutoring | Both profile and document citations appeared. |
+| Freelance collaboration | GitHub link and WhatsApp draft returned. No message was sent. |
+| Next.js release lookup | Execution history showed Gemini → Tavily → Gemini. The response referenced October, so current freshness was unconfirmed. |
+| CV and SOCByte certificate | Both downloaded files matched the source copies byte for byte. |
+
+[Original workflow layout](pseb/assistant/assets/workflow.webp) · [Current successful execution](pseb/assistant/assets/execution.jpg)
 
 </details>
 
-**Privacy and availability.** Questions go to n8n and Gemini. Use public questions only. The hosted assistant depends on n8n availability and provider quotas. The dashboard, charts and project download work independently of model calls.
-
-[Artwork and icon credits](pseb/assistant/Credits.md) · [Muhammad Qutab](https://github.com/MuhammadQutab)
+[Artwork and icon credits](pseb/assistant/Credits.md) · [Muhammad Qutab](https://github.com/MuhammadQutab) · [Main portfolio](https://muhammadqutab.github.io/)
