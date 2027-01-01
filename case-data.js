@@ -64,32 +64,6 @@ const caseDetails = {
     ],
     "note": "Whisper used automatic language detection while CallRolin was set to Urdu. These examples illustrate behaviour on a small sample, not a general ranking."
   },
-  "citymate-mobile": {
-    "theme": "#233b40",
-    "purpose": "Bring local service discovery and newcomer guidance to an Android app for five pilot cities in Pakistan.",
-    "role": "Mobile application development",
-    "approach": "The Android client uses the same backend as the website. It handles connection loss with an offline screen and returns to the app when the network recovers.",
-    "features": [
-      "Five-city preview",
-      "Local service discovery",
-      "New resident guidance",
-      "Offline recovery"
-    ],
-    "note": "The Android preview is separate from the public web demo. The source code is private."
-  },
-  "agency-site": {
-    "theme": "#192e44",
-    "purpose": "Give prospective clients one place to explore the agency’s services, meet the team and review project examples.",
-    "role": "Agency manager and website contributor",
-    "approach": "The website brings together team profiles, service information and examples of dashboard work. A static Next.js export runs on Cloudflare Pages.",
-    "features": [
-      "Team profiles",
-      "Service overview",
-      "Project case studies",
-      "Responsive layouts"
-    ],
-    "note": "The public website is available below. Its source repository is private."
-  },
   "RoboTechArm": {
     "purpose": "Detect the requested fruit and connect that recognition to a physical pick-and-place action.",
     "role": "Final-year project / developer",
