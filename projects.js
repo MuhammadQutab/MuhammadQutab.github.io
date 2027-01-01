@@ -1,5 +1,120 @@
 const projects = [
   {
+    "repo": "wildlens",
+    "title": "WildLens",
+    "category": "Computer vision · Image classification",
+    "stack": "MobileNetV3 / Python / Gemini / n8n",
+    "image": "wildlens.webp",
+    "mediaLabel": "WildLens / original artwork",
+    "demo": "https://wildlens-qutab.vercel.app/",
+    "demoLabel": "Open scanner",
+    "description": "Upload an animal photo to see a predicted class, a confidence score or an “Other” result.",
+    "aliases": "wild lens|animal|scanner|animal classifier",
+    "filter": [
+      "ai",
+      "web"
+    ]
+  },
+  {
+    "repo": "machinecare-predictive-maintenance",
+    "title": "MachineCare",
+    "category": "Predictive maintenance · Automation",
+    "stack": "Python / FastAPI / n8n / Gemini",
+    "image": "machinecare.webp",
+    "mediaLabel": "MachineCare / dashboard preview",
+    "demo": "https://muhammadqutab.github.io/machinecare-predictive-maintenance/",
+    "demoLabel": "Open dashboard",
+    "description": "Turn six machine readings into a failure probability, maintenance suggestions and plain-language warnings.",
+    "aliases": "machine care|maintenance|predictive maintenance",
+    "filter": [
+      "ai",
+      "web"
+    ]
+  },
+  {
+    "repo": "qau-atlas-campus-ai",
+    "title": "QAU Atlas",
+    "category": "Conversational AI · Campus guide",
+    "stack": "TypeScript / React / n8n",
+    "image": "atlas.svg",
+    "mediaLabel": "QAU Atlas / project cover",
+    "demo": "https://qau-atlas.lovable.app/",
+    "demoLabel": "Explore campus guide",
+    "description": "Help students and visitors find information about Quaid-i-Azam University, from hostels and fees to campus directions.",
+    "aliases": "qau|atlas|campus|campus guide",
+    "filter": [
+      "ai",
+      "web"
+    ]
+  },
+  {
+    "repo": "vitalscope-health-agent",
+    "title": "VitalScope",
+    "category": "AI agents · Health and fitness",
+    "stack": "LangGraph / FastAPI / Gemini / n8n",
+    "image": "vitalscope.png",
+    "mediaLabel": "VitalScope / application screenshot",
+    "demo": "https://vitalscope-health-agent-web.vercel.app/",
+    "demoLabel": "Try the assistant",
+    "description": "Explore a fitness topic, check current research and save notes from one conversation.",
+    "aliases": "vital scope|fitness|health agent",
+    "filter": [
+      "ai",
+      "web"
+    ]
+  },
+  {
+    "repo": "urdu-speech-study",
+    "title": "Urdu Speech Recognition",
+    "category": "Speech AI · Model evaluation",
+    "stack": "Whisper / CallRolin / Python",
+    "image": "speech.svg",
+    "mediaLabel": "Urdu speech study / project cover",
+    "demo": "",
+    "demoLabel": "",
+    "description": "Compare how Whisper and CallRolin transcribe the same seven Urdu recordings.",
+    "aliases": "whisper|callrolin|speech recognition|urdu speech|speech to text",
+    "filter": [
+      "ai",
+      "web"
+    ],
+    "hideCode": true
+  },
+  {
+    "repo": "citymate-mobile",
+    "title": "CityMate AI Mobile",
+    "category": "Mobile AI · Android preview",
+    "stack": "Expo / React Native / TypeScript",
+    "image": "assets/citymate-portfolio.jpeg",
+    "mediaLabel": "CityMate AI / promotional artwork",
+    "demo": "https://citymate-ai.vercel.app/",
+    "demoLabel": "Explore web version",
+    "description": "Bring local service discovery and newcomer guidance to an Android app for five pilot cities in Pakistan.",
+    "aliases": "citymate mobile|mobile app|android|citymate ai mobile",
+    "filter": [
+      "ai",
+      "web"
+    ],
+    "hideCode": true
+  },
+  {
+    "repo": "agency-site",
+    "title": "Shopshark Solution",
+    "category": "Agency website · Web development",
+    "stack": "Next.js / TypeScript / Tailwind CSS",
+    "image": "shopshark.svg",
+    "mediaLabel": "Shopshark Solution / project cover",
+    "demo": "https://shopshark-solution.pages.dev/",
+    "demoLabel": "Visit agency",
+    "description": "Give prospective clients one place to explore the agency’s services, meet the team and review project examples.",
+    "aliases": "shopshark website|shopshark solution|agency website",
+    "filter": [
+      "ai",
+      "web"
+    ],
+    "hideCode": true
+  },
+  {
     "title": "CityMate AI",
     "repo": "citymate-ai",
     "category": "AI city assistant · Hackathon winner",

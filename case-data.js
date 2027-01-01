@@ -1,4 +1,95 @@
 const caseDetails = {
+  "wildlens": {
+    "theme": "#18382d",
+    "purpose": "Upload an animal photo to see a predicted class, a confidence score or an “Other” result.",
+    "role": "Model integration and web app",
+    "approach": "The browser resizes large photos before sending them to the model. MobileNetV3 classifies the image, while an optional n8n workflow can send follow-up questions to Gemini.",
+    "features": [
+      "Photo upload and resizing",
+      "Pet, bird and ocean animal classes",
+      "Confidence threshold",
+      "Optional image questions"
+    ],
+    "note": "Predictions below 70% return “Other”. An unfamiliar image can still produce a confident mistake."
+  },
+  "machinecare-predictive-maintenance": {
+    "theme": "#203344",
+    "purpose": "Turn six machine readings into a failure probability, maintenance suggestions and plain-language warnings.",
+    "role": "Machine learning and application development",
+    "approach": "An operator sets machine quality, air and process temperatures, speed, torque and tool wear. A saved model estimates failure risk, and the assistant uses the current readings to answer follow-up questions.",
+    "features": [
+      "Interactive sensor controls",
+      "Failure probability",
+      "Maintenance schedule",
+      "Contextual follow-up chat"
+    ],
+    "note": "This demonstration uses synthetic data and is not a substitute for an equipment inspection."
+  },
+  "qau-atlas-campus-ai": {
+    "theme": "#18382e",
+    "purpose": "Help students and visitors find information about Quaid-i-Azam University, from hostels and fees to campus directions.",
+    "role": "Campus chat interface and workflow integration",
+    "approach": "The chat interface passes each question and a session identifier to an n8n workflow. Students can ask a follow-up about a department or scholarship without repeating their first question.",
+    "features": [
+      "Campus and hostel information",
+      "Fee and scholarship questions",
+      "Saved conversations",
+      "Light and dark themes"
+    ],
+    "note": "The assistant is a student project. Confirm admissions requirements with the university."
+  },
+  "vitalscope-health-agent": {
+    "theme": "#213445",
+    "purpose": "Explore a fitness topic, check current research and save notes from one conversation.",
+    "role": "Agent development and tool integration",
+    "approach": "Two implementations share the same six tools and prompt rules. A common chat interface lets users compare how LangGraph and n8n handle the same multi-step request.",
+    "features": [
+      "Switchable agent backends",
+      "News and reference search",
+      "Date calculations",
+      "Saved research notes"
+    ],
+    "note": "A research and task assistant for general information, not a diagnostic tool."
+  },
+  "urdu-speech-study": {
+    "theme": "#342c49",
+    "purpose": "Compare how Whisper and CallRolin transcribe the same seven Urdu recordings.",
+    "role": "Experiment design and evaluation",
+    "approach": "I compared each transcript with a reference, checking script choice, spacing and punctuation. I then separated the recordings where both systems used the same script to see how script choice affected the comparison.",
+    "features": [
+      "Seven shared recordings",
+      "Urdu and Devanagari script checks",
+      "Transcript error analysis",
+      "Same-script comparison"
+    ],
+    "note": "Whisper used automatic language detection while CallRolin was set to Urdu. These examples illustrate behaviour on a small sample, not a general ranking."
+  },
+  "citymate-mobile": {
+    "theme": "#233b40",
+    "purpose": "Bring local service discovery and newcomer guidance to an Android app for five pilot cities in Pakistan.",
+    "role": "Mobile application development",
+    "approach": "The Android client uses the same backend as the website. It handles connection loss with an offline screen and returns to the app when the network recovers.",
+    "features": [
+      "Five-city preview",
+      "Local service discovery",
+      "New resident guidance",
+      "Offline recovery"
+    ],
+    "note": "The Android preview is separate from the public web demo. The source code is private."
+  },
+  "agency-site": {
+    "theme": "#192e44",
+    "purpose": "Give prospective clients one place to explore the agency’s services, meet the team and review project examples.",
+    "role": "Agency manager and website contributor",
+    "approach": "The website brings together team profiles, service information and examples of dashboard work. A static Next.js export runs on Cloudflare Pages.",
+    "features": [
+      "Team profiles",
+      "Service overview",
+      "Project case studies",
+      "Responsive layouts"
+    ],
+    "note": "The public website is available below. Its source repository is private."
+  },
   "RoboTechArm": {
     "purpose": "Detect the requested fruit and connect that recognition to a physical pick-and-place action.",
     "role": "Final-year project / developer",
