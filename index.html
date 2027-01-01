@@ -19,7 +19,36 @@
 #hero-phone-panel .hero-phone-status{grid-column:1/-1;font:400 10px/1.4 sans-serif;letter-spacing:0;margin:2px 0 0}
 #hero-phone-panel .hero-phone-status:empty{display:none}
 @media(max-width:800px){#hero-phone-panel{left:50%;transform:translateX(-50%)}}
-</style><link rel="stylesheet" href="recognition-gallery.css"><link rel="stylesheet" href="work-links.css"></head><body>
+</style><link rel="stylesheet" href="recognition-gallery.css"><link rel="stylesheet" href="work-links.css"></head><body><style>
+#mq-boot{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at center,#10352a 0%,#041510 62%);color:#eaf5ee;pointer-events:none;animation:mq-leave .26s ease-in .88s forwards}
+#mq-boot svg{width:92px;height:92px;color:#77dcbc;filter:drop-shadow(0 0 15px #77dcbc33)}
+#mq-boot .core{transform-origin:48px 48px;animation:mq-pulse .75s ease-out both}
+#mq-boot strong{font:600 19px/1.3 'Manrope',sans-serif;letter-spacing:-.03em;margin:16px 0 13px}
+#mq-boot span{font:10px/1.5 monospace;letter-spacing:.18em;color:#9cc5b6}
+#mq-boot i{display:block;width:160px;height:2px;background:#2a493e;margin-top:14px;overflow:hidden}
+#mq-boot i:before{content:"";display:block;height:100%;background:#c9ff00;transform-origin:left;animation:mq-trace .86s ease-in-out both}
+@keyframes mq-trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mq-pulse{from{opacity:.1;transform:scale(.72)}65%{transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+@keyframes mq-leave{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#mq-boot{display:none}}
+</style>
+<template id="mq-intro"><div id="mq-boot" role="status">
+<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M36 23V11M48 23V6M60 23V11M36 73V85M48 73V90M60 73V85M23 36H11M23 48H6M23 60H11M73 36H85M73 48H90M73 60H85"/>
+<rect x="23" y="23" width="50" height="50" rx="10" fill="#09251c"/>
+<g class="core" stroke="#c9ff00" stroke-width="3"><path d="m40 41-7 7 7 7m16-14 7 7-7 7m-5-18-6 22"/></g>
+</svg><strong>Muhammad Qutab</strong><span>LOADING PORTFOLIO</span><i></i></div></template>
+<script>
+(()=>{
+ const source=document.getElementById('mq-intro');
+ if(location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const screen=source.content.firstElementChild.cloneNode(true);
+ const dismiss=()=>screen.remove();
+ screen.addEventListener('animationend',e=>{if(e.animationName==='mq-leave') dismiss()});
+ document.body.append(screen);
+ setTimeout(dismiss,1400);
+})();
+</script>
 <a href="#main" class="skip">Skip to content</a><div class="cursor-halo" aria-hidden="true"></div><header class="navbar"><a class="logo" href="#home" aria-label="Muhammad Qutab home">MQ<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>＋</span></button><nav id="navigation" aria-label="Primary navigation"><a href="#home">Home</a><a href="#about">Profile</a><a href="#experience">Journey</a><a href="#skills">Stack</a><a href="#work">Work</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></nav><a class="connect" href="#contact"><i></i> Let’s connect</a><div class="header-progress" aria-hidden="true"></div></header>
 <aside class="sequence" aria-label="Page progress"><span>Sequence</span><div class="sequence-track"><i></i></div><a href="#home" aria-label="01 Home">01</a><a href="#about" aria-label="02 Profile">02</a><a href="#experience" aria-label="03 Journey">03</a><a href="#skills" aria-label="04 Stack">04</a><a href="#work" aria-label="05 Work">05</a><a href="#leadership" aria-label="06 Leadership">06</a><a href="#contact" aria-label="07 Contact">07</a></aside>
 <div class="system-footer" aria-hidden="true"><span>QUTAB / PORTFOLIO<span class="edition">EDITION 04</span></span><span id="coordinates">IDEAS · PEOPLE · IMPACT</span></div><button class="motion-control" aria-pressed="false">Motion <span>on</span></button>
